@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} | Maptrix</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Maptrix</div>
+    <nav class="site-nav">
+      <a href="/app" class="active">Dashboard</a>
+      <a href="/settings">Settings</a>
+      <form method="post" action="/logout" class="inline">
+        <button type="submit" class="ghost">Log out</button>
+      </form>
+    </nav>
+  </header>
+  <main class="content">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h1>Welcome to Maptrix</h1>
+          {{if .User}}
+          <p class="muted">Signed in as {{.User.Email}}</p>
+          {{end}}
+        </div>
+        <form method="post" action="/logout">
+          <button type="submit" class="ghost">Log out</button>
+        </form>
+      </div>
+      <p>This is the dashboard skeleton. Replace with real product widgets.</p>
+      <div class="grid">
+        <div class="panel">Usage</div>
+        <div class="panel">Activity</div>
+        <div class="panel">Tasks</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

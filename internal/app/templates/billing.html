@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} | Maptrix</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Maptrix</div>
+    <nav class="site-nav">
+      <a href="/app">Dashboard</a>
+      <a href="/settings">Settings</a>
+      <form method="post" action="/logout" class="inline">
+        <button type="submit" class="ghost">Log out</button>
+      </form>
+    </nav>
+  </header>
+  <main class="content">
+    <section class="card">
+      <h1>Activate your subscription</h1>
+      <p>Maptrix is $49/month. You can cancel anytime.</p>
+      <form method="post" action="/billing/checkout">
+        <button type="submit">Continue to billing</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

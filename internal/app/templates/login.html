@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Title}} | Maptrix</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">Maptrix</div>
+    <nav class="site-nav">
+      <a href="/login" class="active">Login</a>
+      <a href="/signup">Sign Up</a>
+    </nav>
+  </header>
+  <main class="content">
+    <section class="card">
+      <h1>Login</h1>
+      {{if .Error}}
+      <p class="error">{{.Error}}</p>
+      {{end}}
+      <form method="post" action="/login">
+        <label>
+          Email
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          Password
+          <input type="password" name="password" required>
+        </label>
+        <button type="submit">Sign in</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

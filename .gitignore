@@ -1,0 +1,5 @@
+.env
+.env.systemd
+server.log
+bin/
+*.log
